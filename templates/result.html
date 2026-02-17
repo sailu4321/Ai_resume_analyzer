@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-10">
+
+        <!-- Header -->
+        <div class="glass-card mb-4 text-center">
+            <h2 class="fw-bold">AI Resume Analysis Report</h2>
+            <p class="text-light opacity-75">
+                Intelligent ATS evaluation powered by semantic matching & AI insights
+            </p>
+        </div>
+
+        {% if result.error %}
+            <div class="alert alert-danger text-center">
+                {{ result.error }}
+            </div>
+        {% else %}
+
+        <!-- =============================== -->
+        <!-- 🎯 Match Score Section -->
+        <!-- =============================== -->
+        <div class="glass-card mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Match Score</h4>
+                <span id="scoreLabel" class="badge fs-6"></span>
+            </div>
+
+            <div class="progress mt-4" style="height: 30px;">
+                <div id="scoreBar"
+                     class="progress-bar fw-bold"
+                     role="progressbar"
+                     data-score="{{ result.match_score | int }}">
+                     0%
+                </div>
+            </div>
+
+            <div class="text-end mt-2">
+                <small class="text-light opacity-75">
+                    Calculated using semantic similarity + keyword alignment
+                </small>
+            </div>
+        </div>
+
+        <!-- =============================== -->
+        <!-- 💪 Strengths -->
+        <!-- =============================== -->
+        <div class="glass-card mb-4">
+            <h4 class="mb-3 text-success">Strengths</h4>
+
+            {% if result.strengths %}
+                <ul class="list-group list-group-flush">
+                    {% for item in result.strengths %}
+                        <li class="list-group-item bg-transparent text-light border-light">
+                            ✔ {{ item }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="opacity-75">No major strengths identified.</p>
+            {% endif %}
+        </div>
+
+        <!-- =============================== -->
+        <!-- ⚠ Missing Skills -->
+        <!-- =============================== -->
+        <div class="glass-card mb-4">
+            <h4 class="mb-3 text-warning">Missing or Weak Areas</h4>
+
+            {% if result.missing_skills %}
+                <ul class="list-group list-group-flush">
+                    {% for item in result.missing_skills %}
+                        <li class="list-group-item bg-transparent text-light border-light">
+                            ✖ {{ item }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="opacity-75">No critical skill gaps detected.</p>
+            {% endif %}
+        </div>
+
+        <!-- =============================== -->
+        <!-- 🚀 Suggestions -->
+        <!-- =============================== -->
+        <div class="glass-card mb-4">
+            <h4 class="mb-3 text-info">Improvement Recommendations</h4>
+
+            {% if result.suggestions %}
+                <ul class="list-group list-group-flush">
+                    {% for item in result.suggestions %}
+                        <li class="list-group-item bg-transparent text-light border-light">
+                            ➤ {{ item }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="opacity-75">Resume is well aligned with job description.</p>
+            {% endif %}
+        </div>
+
+        {% endif %}
+
+        <!-- Button -->
+        <div class="text-center mt-4">
+            <a href="/" class="btn btn-gradient px-4 py-2">
+                Analyze Another Resume
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- =============================== -->
+<!-- 🎯 Smart Score Animation Script -->
+<!-- =============================== -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const bar = document.getElementById("scoreBar");
+    const label = document.getElementById("scoreLabel");
+
+    if (!bar) return;
+
+    const score = Number(bar.getAttribute("data-score")) || 0;
+
+    let width = 0;
+    bar.style.width = "0%";
+    bar.innerText = "0%";
+
+    // Determine color & label
+    let colorClass = "";
+    let textLabel = "";
+
+    if (score >= 75) {
+        colorClass = "bg-success";
+        textLabel = "Strong Match";
+        label.className = "badge bg-success fs-6";
+    } else if (score >= 50) {
+        colorClass = "bg-warning";
+        textLabel = "Moderate Match";
+        label.className = "badge bg-warning text-dark fs-6";
+    } else {
+        colorClass = "bg-danger";
+        textLabel = "Low Match";
+        label.className = "badge bg-danger fs-6";
+    }
+
+    bar.classList.add(colorClass);
+    label.innerText = textLabel;
+
+    const interval = setInterval(() => {
+        if (width >= score) {
+            clearInterval(interval);
+        } else {
+            width++;
+            bar.style.width = width + "%";
+            bar.innerText = width + "%";
+        }
+    }, 8);
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8" data-aos="fade-up">
+
+        <div class="glass-card">
+
+            <h2 class="text-center mb-4">
+                Analyze Your Resume with AI Intelligence
+            </h2>
+
+            <form method="POST" enctype="multipart/form-data" onsubmit="showLoader()">
+
+                <div class="mb-3">
+                    <label class="form-label">Upload Resume (PDF)</label>
+                    <input type="file" name="resume" class="form-control" required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Paste Job Description</label>
+                    <textarea name="job_description"
+                              rows="6"
+                              class="form-control"
+                              placeholder="Paste job description here..."
+                              required></textarea>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-gradient px-4 py-2">
+                        🚀 Analyze Now
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}
